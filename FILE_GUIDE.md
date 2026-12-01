@@ -1,4 +1,4 @@
-# Guide to files in release v1.0
+# Guide to files in release v1.1
 
 For the fastest route to a result, start with the figure map in the [README](README.md). This guide identifies the contents of each tracked file. All wavenumbers are in cm⁻¹ unless indicated otherwise. SFG denotes sum-frequency generation and RAIRS denotes reflection–absorption infrared spectroscopy. Intensities are in relative units unless a matrix element or probability is explicitly specified.
 
@@ -25,6 +25,7 @@ For the fastest route to a result, start with the figure map in the [README](REA
 | [analysis/compare_static_stretches.py](analysis/compare_static_stretches.py) | Reads static-stretch-inputs.csv and prints Table 1. The gas references set the additive and multiplicative corrections independently of surface experiments. |
 | [analysis/methyl_delta.py](analysis/methyl_delta.py) | Converts C,H,H,H positions in Å to internal coordinates and applies the permutation-invariant fit and its energy taper. Output is an energy in eV. |
 | [analysis/molden.py](analysis/molden.py) | Parses the geometry, frequencies and vibrational displacements from reference.mol for the structure and vibrational-mode figures. |
+| [analysis/plot_methyl_molecular_origins.py](analysis/plot_methyl_molecular_origins.py) | Rebuilds Figure 3 from the stretch potentials and state probability densities in `data/supplement/` and the matched transition strengths in `data/methyl/`. The upper panels explain the stretch red shift. The lower panels show how restoring stretch–bend coupling changes overtone intensity. |
 | [analysis/plot_atop_surface.py](analysis/plot_atop_surface.py) | Combines the optimized geometry, two 8 ps coordinate histories and the projected surface stiffness. |
 | [analysis/plot_dft_reference.py](analysis/plot_dft_reference.py) | Uses the CP2K modes, atomic geometry and one-coordinate energy cuts to connect the surface structure to the six internal vibrations. |
 | [analysis/plot_molecular_potential_tests.py](analysis/plot_molecular_potential_tests.py) | Builds the measured and calculated spectral overlays, the stretch–bend comparison, the atop CO potential and spectra, and five frozen methyl snapshots. |
