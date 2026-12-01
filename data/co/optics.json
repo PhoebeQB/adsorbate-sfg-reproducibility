@@ -1,0 +1,124 @@
+{
+  "original": {
+    "transitions": [
+      {
+        "lower": 0,
+        "upper": 1,
+        "wavenumber_cm1": 2013.543753109895,
+        "lower_minus_upper_population": 0.999950756481113,
+        "r_transition_A": 0.03484627130754884,
+        "mu_transition_au": 0.0437639895314287,
+        "mu_transition_D": 0.11123696603591782,
+        "alpha_parallel_transition_au": 0.7587498628014078,
+        "mu_alpha_product_au": 0.033205921052613774,
+        "ir_moment_square_au2": 0.001915286779707001,
+        "linear_q_product_A2": 0.0012142626240393014
+      },
+      {
+        "lower": 0,
+        "upper": 2,
+        "wavenumber_cm1": 4009.7551743981417,
+        "lower_minus_upper_population": 0.9999753772442355,
+        "r_transition_A": 0.0018402180698652293,
+        "mu_transition_au": 0.002565632796490356,
+        "mu_transition_D": 0.006521188111492489,
+        "alpha_parallel_transition_au": 0.016745153748873587,
+        "mu_alpha_product_au": 4.2961915640383505e-05,
+        "ir_moment_square_au2": 6.582471646426924e-06,
+        "linear_q_product_A2": 3.38640254465851e-06
+      },
+      {
+        "lower": 1,
+        "upper": 2,
+        "wavenumber_cm1": 1996.2114212882466,
+        "lower_minus_upper_population": 2.462076312241078e-05,
+        "r_transition_A": -0.0493564284470146,
+        "mu_transition_au": -0.06173273956909239,
+        "mu_transition_D": -0.15690897306836812,
+        "alpha_parallel_transition_au": -1.082661846407295,
+        "mu_alpha_product_au": 0.06683568180565425,
+        "ir_moment_square_au2": 0.0038109311347053858,
+        "linear_q_product_A2": 0.002436057029045272
+      }
+    ],
+    "gates": [
+      {
+        "visible_FWHM_cm1": 3.5,
+        "resonant_scale_NR_real_NR_imag": [
+          2.495717946239067,
+          -0.12431739869698603,
+          0.4697830397614037
+        ]
+      },
+      {
+        "visible_FWHM_cm1": 6.1,
+        "resonant_scale_NR_real_NR_imag": [
+          1.813537534110939,
+          -0.30266020064966276,
+          -0.36988790042232883
+        ]
+      }
+    ]
+  },
+  "corrected": {
+    "transitions": [
+      {
+        "lower": 0,
+        "upper": 1,
+        "wavenumber_cm1": 2082.6465710278458,
+        "lower_minus_upper_population": 0.9999657874504434,
+        "r_transition_A": 0.0342595241332721,
+        "mu_transition_au": 0.04315358255674451,
+        "mu_transition_D": 0.10968546626091967,
+        "alpha_parallel_transition_au": 0.732200861422402,
+        "mu_alpha_product_au": 0.03159709032151107,
+        "ir_moment_square_au2": 0.0018622316874817638,
+        "linear_q_product_A2": 0.0011737149938382534
+      },
+      {
+        "lower": 0,
+        "upper": 2,
+        "wavenumber_cm1": 4145.142862624802,
+        "lower_minus_upper_population": 0.9999828932371069,
+        "r_transition_A": 0.0018451246280644313,
+        "mu_transition_au": 0.0025062826571105486,
+        "mu_transition_D": 0.006370335104051805,
+        "alpha_parallel_transition_au": 0.016570858879011954,
+        "mu_alpha_product_au": 4.153125622189401e-05,
+        "ir_moment_square_au2": 6.281452757333111e-06,
+        "linear_q_product_A2": 3.4044848930899057e-06
+      },
+      {
+        "lower": 1,
+        "upper": 2,
+        "wavenumber_cm1": 2062.496291596956,
+        "lower_minus_upper_population": 1.710578666349572e-05,
+        "r_transition_A": -0.04854591622511071,
+        "mu_transition_au": -0.060922003026368785,
+        "mu_transition_D": -0.15484828632036818,
+        "alpha_parallel_transition_au": -1.0456219391803097,
+        "mu_alpha_product_au": 0.06370138294318042,
+        "ir_moment_square_au2": 0.003711490452744887,
+        "linear_q_product_A2": 0.0023567059821354673
+      }
+    ],
+    "gates": [
+      {
+        "visible_FWHM_cm1": 3.5,
+        "resonant_scale_NR_real_NR_imag": [
+          2.4957192207503236,
+          -0.1243131442493796,
+          0.46978368984664437
+        ]
+      },
+      {
+        "visible_FWHM_cm1": 6.1,
+        "resonant_scale_NR_real_NR_imag": [
+          1.813532322601817,
+          -0.30266306095622497,
+          -0.36988645623926925
+        ]
+      }
+    ]
+  }
+}
