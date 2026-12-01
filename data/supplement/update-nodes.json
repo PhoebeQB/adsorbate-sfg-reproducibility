@@ -1,0 +1,351 @@
+{
+  "compared_states": 115,
+  "maximum_A_difference_cm1": 0.314842327507904,
+  "rows": [
+    {
+      "A_gap_difference_cm1": 0.017134887063548376
+    },
+    {
+      "A_gap_difference_cm1": 0.0
+    },
+    {
+      "A_gap_difference_cm1": -0.04650177093117236
+    },
+    {
+      "A_gap_difference_cm1": 0.03187942819431555
+    },
+    {
+      "A_gap_difference_cm1": 0.07970098124360447
+    },
+    {
+      "A_gap_difference_cm1": -0.0324858434514681
+    },
+    {
+      "A_gap_difference_cm1": -0.2532479996557413
+    },
+    {
+      "A_gap_difference_cm1": -0.12493642242270653
+    },
+    {
+      "A_gap_difference_cm1": -0.12189871299960942
+    },
+    {
+      "A_gap_difference_cm1": -0.018108195719378273
+    },
+    {
+      "A_gap_difference_cm1": -0.0060238606865823385
+    },
+    {
+      "A_gap_difference_cm1": 0.1395016432174998
+    },
+    {
+      "A_gap_difference_cm1": 0.062457246641770325
+    },
+    {
+      "A_gap_difference_cm1": -0.005280344423681527
+    },
+    {
+      "A_gap_difference_cm1": 0.11195998308494381
+    },
+    {
+      "A_gap_difference_cm1": -0.15139153442260067
+    },
+    {
+      "A_gap_difference_cm1": -4.297362465877086e-10
+    },
+    {
+      "A_gap_difference_cm1": -0.314842327507904
+    },
+    {
+      "A_gap_difference_cm1": 0.029586008595742896
+    },
+    {
+      "A_gap_difference_cm1": 0.06899452498691971
+    },
+    {
+      "A_gap_difference_cm1": 0.016158483299932414
+    },
+    {
+      "A_gap_difference_cm1": 0.03728384056739742
+    },
+    {
+      "A_gap_difference_cm1": 0.05765738288300781
+    },
+    {
+      "A_gap_difference_cm1": 0.0050365719907858875
+    },
+    {
+      "A_gap_difference_cm1": 0.03882484821815524
+    },
+    {
+      "A_gap_difference_cm1": 0.03574728369949298
+    },
+    {
+      "A_gap_difference_cm1": -0.00829262562592703
+    },
+    {
+      "A_gap_difference_cm1": 0.03522885653819685
+    },
+    {
+      "A_gap_difference_cm1": -0.008752493562042218
+    },
+    {
+      "A_gap_difference_cm1": 0.05129819832473004
+    },
+    {
+      "A_gap_difference_cm1": 0.05770033603403135
+    },
+    {
+      "A_gap_difference_cm1": 0.08258399563464991
+    },
+    {
+      "A_gap_difference_cm1": -0.06199823896668022
+    },
+    {
+      "A_gap_difference_cm1": 0.10356866141228238
+    },
+    {
+      "A_gap_difference_cm1": -0.0038366023477465205
+    },
+    {
+      "A_gap_difference_cm1": 0.009264057929613045
+    },
+    {
+      "A_gap_difference_cm1": 0.007697830857978261
+    },
+    {
+      "A_gap_difference_cm1": 0.0341634191167941
+    },
+    {
+      "A_gap_difference_cm1": 0.015649717893666093
+    },
+    {
+      "A_gap_difference_cm1": -0.05595901787546609
+    },
+    {
+      "A_gap_difference_cm1": -0.09250879046112459
+    },
+    {
+      "A_gap_difference_cm1": 0.04977467410390091
+    },
+    {
+      "A_gap_difference_cm1": 0.06918621803697533
+    },
+    {
+      "A_gap_difference_cm1": -0.2418427751404124
+    },
+    {
+      "A_gap_difference_cm1": -0.02798798408730363
+    },
+    {
+      "A_gap_difference_cm1": 0.03371806361656127
+    },
+    {
+      "A_gap_difference_cm1": 0.05794547978621267
+    },
+    {
+      "A_gap_difference_cm1": 0.04997797247551716
+    },
+    {
+      "A_gap_difference_cm1": 0.13080321497182013
+    },
+    {
+      "A_gap_difference_cm1": -0.15057227282022723
+    },
+    {
+      "A_gap_difference_cm1": -0.06558783346645214
+    },
+    {
+      "A_gap_difference_cm1": 0.019503137104038615
+    },
+    {
+      "A_gap_difference_cm1": 0.0840204992227882
+    },
+    {
+      "A_gap_difference_cm1": -0.0837976535785856
+    },
+    {
+      "A_gap_difference_cm1": 0.04074010833983266
+    },
+    {
+      "A_gap_difference_cm1": 0.06006653193253442
+    },
+    {
+      "A_gap_difference_cm1": -0.08252750306292
+    },
+    {
+      "A_gap_difference_cm1": -0.0028251741505300743
+    },
+    {
+      "A_gap_difference_cm1": 0.12132297159087102
+    },
+    {
+      "A_gap_difference_cm1": 0.04668968864052658
+    },
+    {
+      "A_gap_difference_cm1": -0.18340181236089848
+    },
+    {
+      "A_gap_difference_cm1": 0.005002090271773341
+    },
+    {
+      "A_gap_difference_cm1": -0.21504321078964495
+    },
+    {
+      "A_gap_difference_cm1": -0.012686577047134051
+    },
+    {
+      "A_gap_difference_cm1": -0.0907832167390552
+    },
+    {
+      "A_gap_difference_cm1": -0.016626613778498722
+    },
+    {
+      "A_gap_difference_cm1": 0.0016326979311998002
+    },
+    {
+      "A_gap_difference_cm1": -0.005311894904025394
+    },
+    {
+      "A_gap_difference_cm1": 0.053219521665141656
+    },
+    {
+      "A_gap_difference_cm1": 0.05891988316398056
+    },
+    {
+      "A_gap_difference_cm1": 0.05402543193349629
+    },
+    {
+      "A_gap_difference_cm1": -0.08384418078503586
+    },
+    {
+      "A_gap_difference_cm1": -0.0009593043632776244
+    },
+    {
+      "A_gap_difference_cm1": 0.01583887359538494
+    },
+    {
+      "A_gap_difference_cm1": -0.11416472460678051
+    },
+    {
+      "A_gap_difference_cm1": -0.12556651426939425
+    },
+    {
+      "A_gap_difference_cm1": -0.012883571100246627
+    },
+    {
+      "A_gap_difference_cm1": 0.10671799688361716
+    },
+    {
+      "A_gap_difference_cm1": -0.13539819632114813
+    },
+    {
+      "A_gap_difference_cm1": -0.06337261499902525
+    },
+    {
+      "A_gap_difference_cm1": 0.08369627939282509
+    },
+    {
+      "A_gap_difference_cm1": 0.04093284071677772
+    },
+    {
+      "A_gap_difference_cm1": 0.0005531327287826571
+    },
+    {
+      "A_gap_difference_cm1": 0.1237048142625099
+    },
+    {
+      "A_gap_difference_cm1": -0.010307302560704557
+    },
+    {
+      "A_gap_difference_cm1": -0.18639444013842876
+    },
+    {
+      "A_gap_difference_cm1": -0.05539894300591186
+    },
+    {
+      "A_gap_difference_cm1": -0.019700241003192787
+    },
+    {
+      "A_gap_difference_cm1": 0.07432401469441174
+    },
+    {
+      "A_gap_difference_cm1": 0.015265757630913868
+    },
+    {
+      "A_gap_difference_cm1": -0.24831048012765677
+    },
+    {
+      "A_gap_difference_cm1": -0.29793516464269487
+    },
+    {
+      "A_gap_difference_cm1": -0.009443110109259578
+    },
+    {
+      "A_gap_difference_cm1": -0.10303493832998356
+    },
+    {
+      "A_gap_difference_cm1": 0.03059685479138352
+    },
+    {
+      "A_gap_difference_cm1": -0.02190685998812114
+    },
+    {
+      "A_gap_difference_cm1": -0.005884786378828721
+    },
+    {
+      "A_gap_difference_cm1": 0.11437020240919082
+    },
+    {
+      "A_gap_difference_cm1": 0.051107730381318106
+    },
+    {
+      "A_gap_difference_cm1": -0.026936528952774097
+    },
+    {
+      "A_gap_difference_cm1": 0.0006147118724584288
+    },
+    {
+      "A_gap_difference_cm1": -0.08684069787295812
+    },
+    {
+      "A_gap_difference_cm1": 0.02863768686165713
+    },
+    {
+      "A_gap_difference_cm1": 0.03764832037677479
+    },
+    {
+      "A_gap_difference_cm1": 0.13857227629387125
+    },
+    {
+      "A_gap_difference_cm1": 0.002165134619190212
+    },
+    {
+      "A_gap_difference_cm1": 0.06687538664345993
+    },
+    {
+      "A_gap_difference_cm1": 0.12283040915917809
+    },
+    {
+      "A_gap_difference_cm1": -0.009068492524420435
+    },
+    {
+      "A_gap_difference_cm1": -0.00968452307233747
+    },
+    {
+      "A_gap_difference_cm1": -0.009973033391361241
+    },
+    {
+      "A_gap_difference_cm1": 0.030079778687195358
+    },
+    {
+      "A_gap_difference_cm1": 0.011356738575159397
+    },
+    {
+      "A_gap_difference_cm1": 0.050873634612344176
+    },
+    {
+      "A_gap_difference_cm1": 0.2371070907270223
+    }
+  ]
+}
