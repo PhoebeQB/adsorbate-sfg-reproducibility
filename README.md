@@ -29,7 +29,7 @@ The command transforms the signed methyl responses, solves the one-dimensional C
 |---|---|---|
 | 1 | `data/methyl/response-10ps.csv`, measured SFG points and fitted optical coefficients | `methyl-paired-sfg` |
 | 2 | Same 10 ps response, 4 cm⁻¹ Gaussian infrared profile, two measured band positions | `methyl-infrared-pair` |
-| 3 | Matched six-mode states and transition strengths with stretch–bend coupling present or removed | `methyl-stretch-bend` |
+| 3 | Symmetric-stretch potential and state probabilities, symmetric–asymmetric stretch energy contours, and projected stretch and overtone spectra with stretch–bend coupling removed or restored | `methyl-molecular-origins` |
 | 4 | `data/co/potentials.csv`, reduced mass, signed transition moments, visible bandwidths and published fit | `co-atop-fundamental` |
 | S1 | Optimized structure, normal modes in Molden format and direct electronic potential cuts | `figure-S1-dft-vibrations` |
 | S2 | Harmonic frequencies, projected forces, integration and environment-node comparisons | `figure-2-validation` |
