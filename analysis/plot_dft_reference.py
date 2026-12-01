@@ -9,6 +9,7 @@ import pandas as pd
 from scipy.interpolate import CubicHermiteSpline
 
 import redesign_numerical_figures as layout
+import adsorbate_figure_style as style
 from redesign_numerical_figures import DATA, ROOT, plt, save, src
 
 from molden import parse_cp2k_molden_vib
@@ -54,13 +55,11 @@ def main():
     layout.QA = QA
     w,weights,rel,heights,carbon,hydrogen,cell,info = reference()
     scans = pd.read_csv(src(DATA/'pes_samples.csv'))
-    ink, teal, orange, grey = '#243548','#176c67','#a44d31','#647585'
+    style.apply_style()
+    ink, teal, orange, grey = style.INK, style.GROUND, style.BRIGHT, style.CONTROL
     fig = plt.figure(figsize=(183/25.4,77/25.4))
-    def title(x,y,letter,name):
-        fig.text(x-.036,y,letter,fontsize=11,fontweight='bold',color=ink)
-        fig.text(x,y,name,fontsize=9.8,fontweight='bold',color=ink)
-    title(.120,.92,'a','DFT stretch potentials')
-    title(.582,.92,'b','Harmonic vibrations')
+    style.panel_heading(fig,.110,.92,'a','DFT stretch potentials')
+    style.panel_heading(fig,.585,.92,'b','Harmonic vibrations')
     energy=fig.add_axes([.11,.204,.329,.622])
     for k,color,ls,marker,label in [(64,teal,'-','o',r'$\nu(\mathrm{A}_1)$'),
             (65,orange,'--','^',r'$\nu(\mathrm{E})$, 1'),
@@ -104,7 +103,7 @@ def main():
     for xpos,txt in [(1280,'Bending'),(2930,'Stretching')]:
         hi.text(xpos,6.5,txt,fontsize=7.5,ha='center')
     for ax in (energy,hi,lo):
-        ax.spines[['left','bottom']].set_color('#7a8c93')
+        ax.spines[['left','bottom']].set_color(ink)
     contract={'observables':'Fixed-coordinate DFT energy cuts and mass-projected Gamma harmonic modes.'}
     envelope=fig.add_axes([.585,.204,.368,.622],zorder=-2); envelope.set_axis_off()
     save(fig,'figure-S1-dft-vibrations',[energy,envelope],contract,row_groups=[['a','b']],column_groups=[])
