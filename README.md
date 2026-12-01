@@ -6,7 +6,7 @@ Source data and analysis for *Transferring gas-phase intramolecular potential co
 
 ## Reproduce the results
 
-Use Python 3.12. The pinned environment is in `requirements.txt`. Arial and Times New Roman give the typography used in the manuscript. With other fonts the numerical results are identical but figure lettering can differ.
+Use Python 3.12. The pinned environment is in `requirements.txt`. The main and supplementary figures use Arial lettering. Figures S1–S7 share their type sizes, panel headings and colour scales through [the figure style module](analysis/adsorbate_figure_style.py).
 
 ```sh
 python -m pip install -r requirements.txt
