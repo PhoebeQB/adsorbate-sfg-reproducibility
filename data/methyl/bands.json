@@ -1,0 +1,131 @@
+{
+  "experiments_cm1": {
+    "A_RAIRS": 2883.0,
+    "E_RAIRS": 2755.0,
+    "gap_RAIRS": 128.0
+  },
+  "tests": [
+    {
+      "basis": "W191",
+      "comparison": "same_path_linear_matched_Gibbs",
+      "reference": {
+        "RAIRS_A": [
+          {
+            "wavenumber_cm1": 2826.077268840669,
+            "relative_height": 1.0,
+            "relative_prominence": 1.0371083324385753
+          }
+        ],
+        "RAIRS_E_candidates": [
+          {
+            "wavenumber_cm1": 2664.1673549966167,
+            "relative_height": 0.08964646597714684,
+            "relative_prominence": 0.09533253013453621
+          },
+          {
+            "wavenumber_cm1": 2628.379995482212,
+            "relative_height": 0.007951551310822477,
+            "relative_prominence": 0.010441658554601378
+          },
+          {
+            "wavenumber_cm1": 2618.5968637563474,
+            "relative_height": 0.007764961021865938,
+            "relative_prominence": 0.009545679604225173
+          },
+          {
+            "wavenumber_cm1": 2751.1466989527225,
+            "relative_height": 0.007204071311177882,
+            "relative_prominence": 0.02510955254446279
+          },
+          {
+            "wavenumber_cm1": 2636.8919012934793,
+            "relative_height": 0.005488201190355333,
+            "relative_prominence": 0.0011158823377136458
+          },
+          {
+            "wavenumber_cm1": 2597.192873135815,
+            "relative_height": 0.004261673133328303,
+            "relative_prominence": 0.009214119798927676
+          },
+          {
+            "wavenumber_cm1": 2725.914819345655,
+            "relative_height": 0.0040836658169366,
+            "relative_prominence": 0.01718053580784882
+          },
+          {
+            "wavenumber_cm1": 2729.1637192603166,
+            "relative_height": 0.003805345320758427,
+            "relative_prominence": 0.00011860276679383199
+          }
+        ],
+        "RAIRS_gap_cm1": 161.90991384405243,
+        "SFG_A": [
+          {
+            "wavenumber_cm1": 2827.5595903496937,
+            "relative_height": 1.0,
+            "relative_prominence": 0.9999942351376947
+          }
+        ]
+      },
+      "revised": {
+        "RAIRS_A": [
+          {
+            "wavenumber_cm1": 2898.499107656355,
+            "relative_height": 1.0,
+            "relative_prominence": 1.032980651507957
+          }
+        ],
+        "RAIRS_E_candidates": [
+          {
+            "wavenumber_cm1": 2770.0276241093825,
+            "relative_height": 0.09916953214991889,
+            "relative_prominence": 0.11548507242484982
+          },
+          {
+            "wavenumber_cm1": 2764.3569286446327,
+            "relative_height": 0.06689495994272095,
+            "relative_prominence": 0.002985502840961214
+          },
+          {
+            "wavenumber_cm1": 2741.552445274323,
+            "relative_height": 0.03362211635819522,
+            "relative_prominence": 0.046487529750240064
+          },
+          {
+            "wavenumber_cm1": 2823.949980188621,
+            "relative_height": 0.0202223528146413,
+            "relative_prominence": 0.051798320573575245
+          },
+          {
+            "wavenumber_cm1": 2751.1321726936726,
+            "relative_height": 0.017822531153870898,
+            "relative_prominence": 0.013482391019587491
+          },
+          {
+            "wavenumber_cm1": 2755.1817574227725,
+            "relative_height": 0.01189212434168148,
+            "relative_prominence": 0.00013034335806257367
+          },
+          {
+            "wavenumber_cm1": 2829.1652433784507,
+            "relative_height": 0.008827733751614495,
+            "relative_prominence": 0.004545813703177724
+          },
+          {
+            "wavenumber_cm1": 2721.351657207533,
+            "relative_height": 0.007690928160417292,
+            "relative_prominence": 0.01839225064167233
+          }
+        ],
+        "RAIRS_gap_cm1": 128.47148354697265,
+        "SFG_A": [
+          {
+            "wavenumber_cm1": 2899.3855994362284,
+            "relative_height": 1.0,
+            "relative_prominence": 0.9999836625399922
+          }
+        ]
+      }
+    }
+  ]
+}
