@@ -1,0 +1,7 @@
+Electronic terms,Geometry,Resolution (meV),Peak shift,FWHM change
+Both,DFT reference,5,−1.19,−1.53
+Both,DFT reference,10,−1.21,−1.52
+Both,At excitation,5,−1.21,−1.44
+Both,At excitation,10,−1.20,−1.45
+Dispersion,At excitation,5,−1.11,−2.07
+Dissipation,At excitation,5,−0.19,+1.16

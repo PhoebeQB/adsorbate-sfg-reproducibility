@@ -1,0 +1,8 @@
+effect,full_cm1,control_cm1,shift_cm1,reference,bright_identity_matches,A_overlap_squared,definition
+A self anharmonicity,2828.438089283502,2937.4178813917897,-108.97979210828771,"R0/J0, full HO9/8, q9/T11/10",True,0.9462427457861354,Full minus one-term-suppressed gap; pure-group anharmonicity replaced by its local quadratic form
+E-group anharmonicity,2828.438089283502,2808.0736554049004,20.36443387860163,"R0/J0, full HO9/8, q9/T11/10",True,0.9696681843821785,Full minus one-term-suppressed gap; pure-group anharmonicity replaced by its local quadratic form
+Bend-group anharmonicity,2828.438089283502,2826.754481232398,1.6836080511038745,"R0/J0, full HO9/8, q9/T11/10",True,0.9978287516556963,Full minus one-term-suppressed gap; pure-group anharmonicity replaced by its local quadratic form
+A–E pair,2828.438089283502,2904.864590830549,-76.42650154704677,"R0/J0, full HO9/8, q9/T11/10",True,0.9165935542095613,Full minus endpoint-overlap-matched original local state-pair gap; matched lower state is excited relative to control global ground
+A–bend pair,2828.438089283502,2847.931972134285,-19.49388285078294,"R0/J0, full HO9/8, q9/T11/10",True,0.9164836185903692,Full minus one-term-suppressed gap; pure-group anharmonicity replaced by its local quadratic form
+E–bend pair,2828.438089283502,2853.606613402714,-25.16852411921218,"R0/J0, full HO9/8, q9/T11/10",True,0.9442576928259054,Full minus one-term-suppressed gap; pure-group anharmonicity replaced by its local quadratic form
+A–E–bend term,2828.438089283502,2811.2766733462763,17.161415937225684,"R0/J0, full HO9/8, q9/T11/10",True,0.9909597895486548,Full minus one-term-suppressed gap; pure-group anharmonicity replaced by its local quadratic form

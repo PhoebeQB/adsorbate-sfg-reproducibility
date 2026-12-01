@@ -1,0 +1,16 @@
+{
+  "assumed_IR_FWHM_cm1": 7.0,
+  "calibration": {
+    "coefficients": [
+      1.074072207361361,
+      1.303869479507857,
+      0.42408970497114595,
+      0.37563236524832777
+    ],
+    "chi_norm": 3484.951183890752,
+    "stack_offset": -0.06193777309296716,
+    "temporary_alignment_cm1": 55.503483681275156,
+    "display_axis_shift_cm1": 0,
+    "fit_rms": 0.19370743595028497
+  }
+}

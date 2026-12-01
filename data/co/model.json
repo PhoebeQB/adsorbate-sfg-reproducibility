@@ -1,0 +1,17 @@
+{
+  "masses_u": [
+    12.0,
+    15.99491461957
+  ],
+  "reduced_mass_u": 6.8562086380025615,
+  "common_domain_A": [
+    0.9350839599556221,
+    1.4073554762854137
+  ],
+  "experimental_sfg_cm1": 2083.5,
+  "half_hann_window_fs": 16000,
+  "delta_time_fs": 1.0,
+  "zero_at_surface_reference_A": 1.1550839599556224,
+  "reference_BO_columns": "Table S1 CV+H+R",
+  "reference_BO_points": 66
+}
