@@ -1,4 +1,4 @@
-# Guide to files in release v1.1
+# Guide to the reproducibility files
 
 For the fastest route to a result, start with the figure map in the [README](README.md). This guide identifies the contents of each tracked file. All wavenumbers are in cm⁻¹ unless indicated otherwise. SFG denotes sum-frequency generation and RAIRS denotes reflection–absorption infrared spectroscopy. Intensities are in relative units unless a matrix element or probability is explicitly specified.
 
@@ -18,6 +18,7 @@ For the fastest route to a result, start with the figure map in the [README](REA
 
 | File | What it contains and how it is used |
 |---|---|
+| [analysis/adsorbate_figure_style.py](analysis/adsorbate_figure_style.py) | Sets type sizes, panel headings, spectral line colours and continuous field scales for Figures S1–S7. The plotted quantities and their units are defined in the individual figure scripts. |
 | [analysis/README.md](analysis/README.md) | Entry points for spectroscopy, validation and figure generation. |
 | [analysis/adam_reference.py](analysis/adam_reference.py) | Optional adapter for the authors’ PES-1 code. Reads C,H,H,H positions in Å and evaluates the reference energy; the README links to the external code and parameter files. |
 | [analysis/check_bands.py](analysis/check_bands.py) | Uses the signed 10 ps responses, fitted optical parameters and CO potential cuts. Prints the methyl SFG peak, infrared peaks and spacing, and C–O energy gaps in cm⁻¹. |
