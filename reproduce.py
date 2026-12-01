@@ -11,6 +11,7 @@ args=parser.parse_args()
 scripts=['check_bands','co_optics','compare_static_stretches']
 if not args.check_only:
     scripts+=['rebuild_wavefunction_maps','plot_molecular_potential_tests','plot_dft_reference','redesign_numerical_figures',
-              'plot_weak_band_sensitivity','plot_atop_surface','plot_stretch_state_matching']
+              'plot_weak_band_sensitivity','plot_atop_surface','plot_stretch_state_matching',
+              'plot_methyl_molecular_origins']
 for script in scripts:
     subprocess.run([sys.executable,str(ROOT/'analysis'/(script+'.py'))],cwd=ROOT,check=True)
