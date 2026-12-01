@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import matplotlib as mpl
+import adsorbate_figure_style as theme
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -11,36 +12,29 @@ ROOT = Path(__file__).resolve().parents[1]
 ATTR = ROOT / "data/supplement"
 SOURCE = ATTR
 OUT = ROOT / "figures"
-TEAL, SLATE = "#304C96", "#636D78"
+ON, OFF = theme.BRIGHT, theme.CONTROL
 
 
 def main():
-    mpl.rcParams.update({
-        "font.family": "Times New Roman", "font.size": 8, "mathtext.fontset": "stix",
-        "pdf.fonttype": 42, "svg.fonttype": "none", "axes.linewidth": 0.65,
-        "axes.spines.top": False, "axes.spines.right": False, "xtick.major.size": 3,
-        "ytick.major.size": 3, "legend.frameon": False, "legend.fontsize": 7.5,
-    })
+    theme.apply_style()
     OUT.mkdir(parents=True,exist_ok=True)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.20, 2.34))
-    fig.subplots_adjust(left=.085, right=.97, bottom=.24, top=.84, wspace=.38)
-    for panel, letter, title in [(a, "a", "Static overtone strength"), (b, "b", "Observation-time sensitivity")]:
-        panel.text(-.18, 1.10, letter, transform=panel.transAxes, fontfamily="Times New Roman",
-                   fontsize=10, weight="bold", va="baseline")
-        panel.set_title(title, loc="left", fontsize=9, weight="bold", pad=9)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.05, 2.58))
+    fig.subplots_adjust(left=.10, right=.975, bottom=.22, top=.77, wspace=.42)
+    for panel, letter, title in [(a,"a","Overtone strength"), (b,"b","Observation time")]:
+        theme.panel_heading(fig,panel.get_position().x0,.925,letter,title)
 
     results = json.loads((ATTR / "optical-curvature.json").read_text())["results"]
     s = np.linspace(-.05, .05, 101)
-    for state, color, style in [("on", TEAL, "-"), ("off", SLATE, "--")]:
+    for state, color, style in [("on", ON, "-"), ("off", OFF, "--")]:
         coeff = results[state]["overtones"]
         strength = coeff["xx"] + 2*s*coeff["xb_real"] + s*s*coeff["bb"]
-        a.plot(s, strength, color=color, ls=style, lw=1.55, label="Stretch–bend coupling" if state=="on" else "Coupling removed")
+        a.plot(s, strength, color=color, ls=style, lw=1.55, label="Coupling on" if state=="on" else "Coupling off")
         for j in (0, 50, 100):
             np.testing.assert_allclose(strength[j], coeff["equal_operator_sum"][str(round(s[j], 2))])
             a.plot(s[j], strength[j], "o", ms=3.7, mfc="white", mec=color, mew=.9)
     a.set(xlim=(-.053, .053), ylim=(-.0038,.117), xticks=[-.05, 0, .05], yticks=[0,.04,.08],
           xlabel="Quadratic optical coefficient, $s$", ylabel="Summed transition strength")
-    a.legend(loc="center right", handlelength=1.8)
+    a.legend(loc="lower center", bbox_to_anchor=(.5, 1.005), ncol=2, columnspacing=.9, handlelength=1.5, borderpad=0)
 
     path = ATTR / "window-10000fs-spectra.csv"
     long = np.genfromtxt(path, delimiter=",", names=True)
@@ -57,12 +51,12 @@ def main():
     for other_grid, _ in profiles.values():
         np.testing.assert_allclose(other_grid, grid, atol=1.e-9, rtol=0)
     values = np.stack([y for _, y in profiles.values()])
-    b.fill_between(grid, values.min(axis=0), values.max(axis=0), color="#D9E0F3",
+    b.fill_between(grid, values.min(axis=0), values.max(axis=0), color="#C5DFD8",
                    lw=0, label="One trajectory, 4–10 ps")
-    b.plot(grid, selected, color=TEAL, lw=1.55, label="8 ps")
+    b.plot(grid, selected, color=theme.GROUND, lw=1.55, label="8 ps")
     b.set(xlim=(2645,2690), ylim=(0,1.72), xticks=[2650,2660,2670,2680,2690], yticks=[0,.5,1,1.5],
-          xlabel="Wavenumber (cm⁻¹)", ylabel="Intensity (% of main peak)")
-    b.legend(loc="upper right", handlelength=1.7)
+          xlabel=r"Wavenumber (cm$^{-1}$)", ylabel="Intensity (% of main peak)")
+    b.legend(loc="lower center", bbox_to_anchor=(.5, 1.005), ncol=2, columnspacing=.9, handlelength=1.5, borderpad=0)
     fig.canvas.draw()
     assert np.isclose(a.get_position().y0, b.get_position().y0)
     assert np.isclose(a.get_position().height, b.get_position().height)
