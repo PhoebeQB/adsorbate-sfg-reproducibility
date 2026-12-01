@@ -1,0 +1,11 @@
+observable,value,unit,definition
+full_reference_A_transition,2828.438089283502,cm^-1,original ground to original A state
+AE_suppressed_matched_pair,2904.864590830549,cm^-1,reference-ground-like rank42 to reference-A-like rank76
+AE_same_state_pair_shift,-76.42650154704677,cm^-1,full minus suppressed overlap-matched pair
+matched_lower_state_overlap,0.9770126749974287,1,squared overlap with original ground
+matched_A_state_overlap,0.9165935542095613,1,squared overlap with original A
+matched_transition_strength_ratio,1.007316805055529,1,A-coordinate squared matrix element divided by original transition strength
+matched_lower_state_above_actual_ground,20068.727910738326,cm^-1,actual ablated Hamiltonian ground is the energy zero
+actual_ground_to_matched_A,22973.592501568877,cm^-1,a different transition from the actual ablated ground
+actual_ground_to_matched_A_strength,3.527154231505292e-13,original A-coordinate squared,squared A-coordinate matrix element
+local_removal_derivative_at_full_H,161.58500071790522,cm^-1 per lambda,lambda=0 derivative for H(lambda)=Hfull-lambda VAE
