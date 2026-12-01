@@ -86,8 +86,6 @@ def link_detail(parent, inset, source_corner, inset_anchor, color):
 def fig2():
     harmonic = pd.read_csv(src(DATA/'harmonic-consistency.csv'))
     forces = pd.read_csv(src(DATA/'directional-force-consistency.csv'))
-    refinements = json.loads(src(DATA/'refinement.json').read_text())['comparisons']
-    design = json.loads(src(DATA/'update-nodes.json').read_text())
     modes = harmonic.set_index('mode_one_based').sort_index()
     assert modes.index.tolist() == list(range(1, 67))
 
@@ -97,7 +95,7 @@ def fig2():
     a,b,c,d = [fig.add_axes([left, bottom, .354, .272])
                for bottom in (.629, .116) for left in (.105, .615)]
     for axis, letter, title in zip((a,b,c,d), 'abcd', (
-        'Harmonic frequencies', 'Projected forces', 'Energy-level convergence', 'Surface environments'
+        'Harmonic frequencies', 'Projected forces', 'Corrected stretch', 'Corrected overtone'
     )):
         bounds = axis.get_position()
         style.panel_heading(fig, bounds.x0, bounds.y1+(.060 if axis in (a,b) else .041), letter, title)
@@ -173,43 +171,27 @@ def fig2():
     cb.ax.tick_params(labelsize=7.5, pad=1.4, length=1.8)
     fig.text(.773,.547, 'Force error (meV)', va='center', fontsize=8, color=ink)
 
-    ranks = np.arange(1,11)
-    c.axvspan(9.60,10.40, color='#E6EDF2', zorder=0)
-    c.axhline(0, color='#9CA6AC', lw=.65, zorder=1)
-    for row, offset, marker, fill, edge, label in zip(
-        refinements, [-.10,.10], ['o','D'], [blue,'white'], [blue,gray], ['Finer integration grid','Larger basis']
-    ):
-        changes = np.asarray(row['ordered_gap_changes_cm1'])[ranks]
-        assert abs(changes[-1]-row['A_gap_change_cm1'])<1.e-8
-        c.scatter(ranks+offset, changes, marker=marker, facecolors=fill, edgecolors=edge, linewidths=.9,
-                  s=17, label=label, zorder=3)
-    c.set(xlim=(.48,10.52), ylim=(-1.32,.64), xlabel='Excited-state rank', ylabel='Gap change (cm$^{-1}$)')
-    c.set_xticks([1,3,5,7,10])
-    c.set_yticks([-1,-.5,0,.5])
-    c.legend(loc='upper left', bbox_to_anchor=(.015,1.015), ncol=2, fontsize=8, handlelength=1.0,
-             handletextpad=.18, columnspacing=.48, borderpad=.1)
-
-    signed = np.array([row['A_gap_difference_cm1'] for row in design['rows']])
-    delta = np.sort(np.abs(signed))
-    assert len(delta)==design['compared_states']==115 and np.isclose(delta[-1], design['maximum_A_difference_cm1'])
-    cumulative = np.arange(1,len(delta)+1)/len(delta)
-    dx, dy = np.r_[0,delta], np.r_[0,cumulative]
-    d.fill_between(dx, 0, dy, step='post', color='#EAF0F4', edgecolor='none')
-    d.step(dx, dy, where='post', color=blue, lw=1.45)
-    d.scatter(delta[-1], 1, s=16, color=blue, zorder=3)
-    d.set(xlim=(0,.331), ylim=(0,1.09), xlabel='Absolute stretch shift (cm$^{-1}$)',
-          ylabel='Fraction of environments')
-    d.set_xticks([0,.1,.2,.3], ['0','0.1','0.2','0.3'])
-    d.set_yticks([0,.25,.5,.75,1], ['0','0.25','0.5','0.75','1'])
-
-    pd.DataFrame({'absolute_change_cm1':delta,'cumulative_fraction':cumulative}).to_csv(
-        OUT/'environment-node-sensitivity.csv', index=False)
-    pd.DataFrame([{'refinement':q['name'], 'change_cm1':q['A_gap_change_cm1'],
-                   'squared_state_overlap':q['A_overlap_squared']} for q in refinements]).to_csv(
-        OUT/'reference-refinement.csv', index=False)
+    # Each trace has one normalization across both bands.
+    traces = pd.read_csv(src(DATA/'corrected-response-profiles.csv'))
+    x = traces.wavenumber_cm1
+    settings = [('ir_159_10ps', blue, ':', '159 states, 10 ps'),
+                ('ir_191_8ps', gray, '--', '191 states, 8 ps'),
+                ('ir_191_10ps', red, '-', '191 states, 10 ps')]
+    for axis, limits, scale in [(c,(2882,2916),1), (d,(2753,2787),100)]:
+        for key, colour, dash, label in settings:
+            axis.plot(x, scale*traces[key], color=colour, ls=dash, label=label, lw=1.35)
+        axis.set_xlim(limits)
+        axis.set_xlabel('Wavenumber (cm$^{-1}$)')
+    strong = traces.loc[x.between(2882,2916), [row[0] for row in settings]].to_numpy()
+    c.set(ylim=(min(0,strong.min())-.03,1.09), ylabel='Relative absorption')
+    d.set(ylabel='% of stretch maximum')
+    visible = traces.loc[x.between(2753,2787), [row[0] for row in settings]].to_numpy()*100
+    d.set_ylim(min(0,visible.min())-.3,visible.max()*1.10)
+    fig.legend(*c.get_legend_handles_labels(), loc='center', bbox_to_anchor=(.53,.488),
+               ncol=3, handlelength=2.35, columnspacing=2.4, fontsize=8)
     save(fig,'figure-2-validation',[a,b,c,d],{
-        'rows':{'harmonic':66,'directional':48,'refinements':2,'environments':115},
-        'statistical_role':'Reference/development forces and wavenumbers; paired node-design differences at recorded conditions',
+        'rows':{'original_harmonic':66,'original_directional':48,'corrected_response_traces':3},
+        'statistical_role':'Original PBE potential fit and corrected-potential projected infrared spectra at two bases and windows on recorded histories',
         'largest_absolute_error_cm1':float(modes.error_cm1.abs().max())})
 
 def fig3():

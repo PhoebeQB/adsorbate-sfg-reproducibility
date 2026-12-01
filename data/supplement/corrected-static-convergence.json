@@ -1,0 +1,60 @@
+{
+  "methyl": [
+    {
+      "delta_nodes_per_coordinate": 9,
+      "stretch_cm1": 2898.847667819871,
+      "overtone_cm1": 2764.062988547496,
+      "spacing_cm1": 134.7846792723749,
+      "strongest": 7,
+      "overtone_projected_strength_sum": 0.1054735564805708
+    },
+    {
+      "delta_nodes_per_coordinate": 11,
+      "stretch_cm1": 2899.0305836174534,
+      "overtone_cm1": 2764.046399723318,
+      "spacing_cm1": 134.98418389413564,
+      "strongest": 7,
+      "overtone_projected_strength_sum": 0.10507993470092383
+    }
+  ],
+  "co_fixed_atop": {
+    "dvr_cm1": 2082.6465710278458,
+    "finite_difference": [
+      {
+        "trim_each_boundary_A": 0.0,
+        "nodes": [
+          601,
+          1201,
+          2401
+        ],
+        "gaps_cm1": [
+          2082.578768971459,
+          2082.6296307403695,
+          2082.6423457992523
+        ],
+        "extrapolated_cm1": 2082.646584152213,
+        "difference_from_published_DVR_cm1": 1.3124367342243204e-05
+      },
+      {
+        "trim_each_boundary_A": 0.02,
+        "nodes": [
+          601,
+          1201,
+          2401
+        ],
+        "gaps_cm1": [
+          2082.592476921561,
+          2082.635085536251,
+          2082.6457373948415
+        ],
+        "extrapolated_cm1": 2082.6492880143715,
+        "difference_from_published_DVR_cm1": 0.002716986525683751
+      }
+    ],
+    "archived_checks": {
+      "dvr_161_cm1": 2082.646556503955,
+      "dvr_trimmed_domain_cm1": 2082.6487477432297,
+      "finite_difference_extrap_cm1": 2082.646584658936
+    }
+  }
+}

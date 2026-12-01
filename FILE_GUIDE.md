@@ -16,6 +16,8 @@ For the fastest route to a result, start with the figure map in the [README](REA
 
 ## Analysis scripts
 
+[check_corrected_convergence.py](analysis/check_corrected_convergence.py) verifies the corrected methyl spectra at each reported basis size and observation window and the corrected CO radial grid and boundary tests.
+
 | File | What it contains and how it is used |
 |---|---|
 | [analysis/adsorbate_figure_style.py](analysis/adsorbate_figure_style.py) | Sets type sizes, panel headings, spectral line colours and continuous field scales for Figures S1–S7. The plotted quantities and their units are defined in the individual figure scripts. |
@@ -77,6 +79,10 @@ For the fastest route to a result, start with the figure map in the [README](REA
 | File | What it contains and how it is used |
 |---|---|
 | [data/supplement/AE-matched-state-observables.json](data/supplement/AE-matched-state-observables.json) | Full and matched control gaps in cm⁻¹ for Figure S5. The lower matched control state is identified by overlap. |
+| [data/supplement/corrected-response-history.csv](data/supplement/corrected-response-history.csv) | Signed corrected Gibbs responses versus time in fs. The 159-state record ends at 10 ps and the 191-state record at 10.58 ps. |
+| [data/supplement/corrected-response-profiles.csv](data/supplement/corrected-response-profiles.csv) | Normalized infrared spectra used in Fig. S2c,d. |
+| [data/supplement/corrected-response-convergence.csv](data/supplement/corrected-response-convergence.csv) | Corrected stretch and overtone peaks, spacing and apparent intrinsic SFG width in cm⁻¹. |
+| [data/supplement/corrected-static-convergence.json](data/supplement/corrected-static-convergence.json) | Methyl energy gaps and projected strengths under quadrature refinement, and the CO fixed-atop radial-grid checks. |
 | [data/supplement/DFT-reference-input.json](data/supplement/DFT-reference-input.json) | Atom identifiers, positions and cell in Å, masses in u, fixed atoms, mode vectors, harmonic frequencies and zero-point scales for Figures S1 and S4. |
 | [data/supplement/anharmonic-controls.csv](data/supplement/anharmonic-controls.csv) | Full and control transition energies in cm⁻¹, signed changes, overlap with the bright state and a physical definition of each control. |
 | [data/supplement/atop-8ps-coordinates.npz](data/supplement/atop-8ps-coordinates.npz) | time_fs and relative_CHHH_A contain two branches of relative C,H,H,H coordinates in Å. Used to map the distribution of positions in Figure S4. |
@@ -86,13 +92,13 @@ For the fastest route to a result, start with the figure map in the [README](REA
 | [data/supplement/optical-curvature.json](data/supplement/optical-curvature.json) | Stretch, cross and quadratic matrix-element contributions with the stretch–bend interaction on and off. Trial coefficients in Figure S3 vary the optical operator at fixed potential. |
 | [data/supplement/pes_samples.csv](data/supplement/pes_samples.csv) | Mode index, dimensionless displacement, mass-weighted displacement in √u Å, relative energy and slope versus dimensionless displacement in cm⁻¹. |
 | [data/supplement/reference.mol](data/supplement/reference.mol) | Molden vibrational output. Includes atomic coordinates, harmonic frequencies and normal displacements used by molden.py for Figures S1 and S4. |
-| [data/supplement/refinement.json](data/supplement/refinement.json) | Basis and quadrature comparisons at fixed Hamiltonian settings. Figure S2 reports the resulting changes in cm⁻¹. |
+| [data/supplement/refinement.json](data/supplement/refinement.json) | Historical basis and quadrature tests for the original potential. |
 | [data/supplement/spectrum-4000fs.csv](data/supplement/spectrum-4000fs.csv) | Wavenumber in cm⁻¹ and normalized original-potential spectrum up to 4 ps. Compare with the longer windows in Figure S3. |
 | [data/supplement/spectrum-6000fs.csv](data/supplement/spectrum-6000fs.csv) | Wavenumber in cm⁻¹ and normalized original-potential spectrum up to 6 ps, using the same initial condition as the other windows. |
 | [data/supplement/stretch-bend-coordinate-maps.npz](data/supplement/stretch-bend-coordinate-maps.npz) | Projected ground/bright densities, pair potential in meV, node contributions to the gap in cm⁻¹, and overtone strength densities on two internal coordinates. Figures S5–S6. |
 | [data/supplement/stretch-cuts.npz](data/supplement/stretch-cuts.npz) | pure_A, A_nonquadratic, pure_E and A_E are potential cuts, with six mode scales. Figure S5 compares the single-coordinate and coupled surfaces. |
 | [data/supplement/ueta-reported-infrared-bands.csv](data/supplement/ueta-reported-infrared-bands.csv) | Reported assignment, position (cm⁻¹), measurement temperature (K), resolution, figure and DOI for the Ueta et al. RAIRS comparison. |
-| [data/supplement/update-nodes.json](data/supplement/update-nodes.json) | Differences in the A-state gap in cm⁻¹ when changing the node representation. Used with the basis tests in Figure S2. |
+| [data/supplement/update-nodes.json](data/supplement/update-nodes.json) | Differences in the A-state gap in cm⁻¹ when changing the node representation. Historical control on the original potential. |
 | [data/supplement/window-10000fs-spectra.csv](data/supplement/window-10000fs-spectra.csv) | Normalized intrinsic responses versus cm⁻¹ for 5, 7.5, 8 and 10 ps cut from one history. Used for the window test in Figure S3. |
 
 ## Numerical tables and full-precision controls
@@ -107,7 +113,7 @@ For the fastest route to a result, start with the figure map in the [README](REA
 | [data/tables/table-S10-co-stretch.csv](data/tables/table-S10-co-stretch.csv) | Gas and fixed-atop results and the adsorbed-minus-gas shift in cm⁻¹. Includes experimental references for Table S10. |
 | [data/tables/table-S11-functional-curvatures.csv](data/tables/table-S11-functional-curvatures.csv) | Force constants in eV/(u Å²), projected harmonic wavenumbers in cm⁻¹, and frequency changes from energies and forces for Table S11. |
 | [data/tables/table-S11-functional-points.csv](data/tables/table-S11-functional-points.csv) | Functional, mode, signed displacement in √u Å, energy relative to each functional’s centre (eV) and generalized force in eV/(√u Å). |
-| [data/tables/table-S4-nuclear-windows.csv](data/tables/table-S4-nuclear-windows.csv) | Window in fs, intrinsic maximum and finite-window apparent FWHM in cm⁻¹. Tabulated at manuscript precision in Table S4. |
+| [data/tables/table-S4-nuclear-windows.csv](data/tables/table-S4-nuclear-windows.csv) | Window in fs, intrinsic maximum and finite-window apparent FWHM in cm⁻¹. Historical widths on the original potential. |
 | [data/tables/table-S7-stretch-bend-shift.csv](data/tables/table-S7-stretch-bend-shift.csv) | Matrix-element class, ground-level shift, bright-level shift and transition shift in cm⁻¹ for the stretch–bend switch. |
 | [data/tables/table-S8-product-state-couplings.csv](data/tables/table-S8-product-state-couplings.csv) | Channel and symmetry labels, absolute energy separation and coupling singular values in cm⁻¹ for Table S8. |
 | [data/tables/table-S9-electronic-response.csv](data/tables/table-S9-electronic-response.csv) | Geometry and integration resolution in meV, nuclear-plus-electronic peak and width and their changes in cm⁻¹ for the 8 ps comparison. |
@@ -118,9 +124,9 @@ For the fastest route to a result, start with the figure map in the [README](REA
 | File | What it contains and how it is used |
 |---|---|
 | [data/tables/as-printed/S01.csv](data/tables/as-printed/S01.csv) | Table S1. Symmetry label, one-based slab mode index and zero-point amplitude in √u Å. |
-| [data/tables/as-printed/S02.csv](data/tables/as-printed/S02.csv) | Table S2. Product-space dimension, numerical settings and tests of the tracked stretch gap. |
+| [data/tables/as-printed/S02.csv](data/tables/as-printed/S02.csv) | Table S2. Corrected static methyl stretch and overtone frequencies and summed overtone strength. |
 | [data/tables/as-printed/S03.csv](data/tables/as-printed/S03.csv) | Table S3. Signed full-minus-control shift in cm⁻¹ and squared bright-state overlap for each control. |
-| [data/tables/as-printed/S04.csv](data/tables/as-printed/S04.csv) | Table S4. Time in ps, resonant maximum and apparent FWHM in cm⁻¹, from a single initial condition. |
+| [data/tables/as-printed/S04.csv](data/tables/as-printed/S04.csv) | Table S4. Corrected methyl peaks and infrared spacing on identical environment histories. |
 | [data/tables/as-printed/S05.csv](data/tables/as-printed/S05.csv) | Table S5. Percent weight in each vibrational sector for the two states. |
 | [data/tables/as-printed/S06.csv](data/tables/as-printed/S06.csv) | Table S6. Matched control frequency and full-minus-control shift in cm⁻¹ for each stretch–bend term removed. |
 | [data/tables/as-printed/S07.csv](data/tables/as-printed/S07.csv) | Table S7. Ground and bright level changes and their difference in cm⁻¹. |

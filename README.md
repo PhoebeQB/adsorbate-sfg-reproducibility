@@ -32,7 +32,7 @@ The command transforms the signed methyl responses, solves the one-dimensional C
 | 3 | Symmetric-stretch potential and state probabilities, symmetric–asymmetric stretch energy contours, and projected stretch and overtone spectra with stretch–bend coupling removed or restored | `methyl-molecular-origins` |
 | 4 | `data/co/potentials.csv`, reduced mass, signed transition moments, visible bandwidths and published fit | `co-atop-fundamental` |
 | S1 | Optimized structure, normal modes in Molden format and direct electronic potential cuts | `figure-S1-dft-vibrations` |
-| S2 | Harmonic frequencies, projected forces, integration and environment-node comparisons | `figure-2-validation` |
+| S2 | PBE fit checks and corrected stretch and overtone spectra at two propagation basis sizes and window lengths | `figure-2-validation` |
 | S3 | Optical matrix elements and windows from one trajectory | `figure-S1-weak-band` |
 | S4 | Optimized geometry, 8 ps relative atomic positions, atomic rendering and projected surface Hessian | `figure-1-dft-reference` |
 | S5 | Stretch potentials, state probability densities and matched transition controls | `figure-1-stretch-matching` |
