@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from matplotlib.patches import ConnectionPatch, Rectangle
 from matplotlib import patheffects
+import adsorbate_figure_style as style
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT/'figures'
@@ -90,14 +91,16 @@ def fig2():
     modes = harmonic.set_index('mode_one_based').sort_index()
     assert modes.index.tolist() == list(range(1, 67))
 
-    blue, red, ink, gray = '#304C96', '#A14576', '#28343C', '#697883'
-    fig = plt.figure(figsize=(183/25.4, 112/25.4))
-    a,b,c,d = [fig.add_axes([left, bottom, .354, .308])
-               for bottom in (.595, .116) for left in (.105, .615)]
-    for axis, letter in zip((a,b,c,d), 'abcd'):
+    style.apply_style()
+    blue, red, ink, gray = style.MEASURED, style.BRIGHT, style.INK, style.CONTROL
+    fig = plt.figure(figsize=(183/25.4, 118/25.4))
+    a,b,c,d = [fig.add_axes([left, bottom, .354, .272])
+               for bottom in (.629, .116) for left in (.105, .615)]
+    for axis, letter, title in zip((a,b,c,d), 'abcd', (
+        'Harmonic frequencies', 'Projected forces', 'Energy-level convergence', 'Surface environments'
+    )):
         bounds = axis.get_position()
-        fig.text(bounds.x0-.077, bounds.y1+.025, letter, fontsize=11,
-                 fontweight='bold', ha='left', va='bottom', color=ink)
+        style.panel_heading(fig, bounds.x0, bounds.y1+(.060 if axis in (a,b) else .041), letter, title)
         axis.tick_params(labelsize=8)
 
     a.patch.set_visible(False)
@@ -164,11 +167,11 @@ def fig2():
         spine.set_visible(False)
     for x in (1.5,4.5):
         b.axvline(x, color='white', lw=2)
-    cbax = fig.add_axes([.629,.508,.123,.011], label='force-colorbar')
+    cbax = fig.add_axes([.629,.542,.123,.011], label='force-colorbar')
     cb = fig.colorbar(im, cax=cbax, orientation='horizontal', ticks=[-2,0,2])
     cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=7.5, pad=1.4, length=1.8)
-    fig.text(.773,.513, 'Force error (meV)', va='center', fontsize=8, color=ink)
+    fig.text(.773,.547, 'Force error (meV)', va='center', fontsize=8, color=ink)
 
     ranks = np.arange(1,11)
     c.axvspan(9.60,10.40, color='#E6EDF2', zorder=0)
@@ -217,6 +220,7 @@ def fig3():
     with np.load(src(DATA/'stretch-bend-coordinate-maps.npz')) as archive:
         m = {key: archive[key] for key in archive.files}
 
+    style.apply_style()
     fig = plt.figure(figsize=(183/25.4, 153/25.4))
     width = .253
     height = width*183/153
@@ -240,13 +244,11 @@ def fig3():
         if i>=3:
             axis.set_xlabel('Symmetric stretch',labelpad=1.0,fontsize=8.5)
         pos = axis.get_position()
-        fig.text(pos.x0-.019, pos.y1+(.048 if i>=3 else .025), chr(97+i), fontweight='bold', fontsize=10, va='baseline')
-        fig.text(pos.x0+.009, pos.y1+(.048 if i>=3 else .025), title, fontweight='bold', fontsize=9.5, va='baseline')
+        style.panel_heading(fig, pos.x0+.004, pos.y1+(.054 if i>=3 else .030), chr(97+i), title)
 
-    signed = LinearSegmentedColormap.from_list(
-        'signed_energy', ['#243668','#3a709d','#a6c9d4','#fcfaf1','#efbd80','#c36645','#833d43'], N=256)
-    prob_cmap = mpl.colormaps['viridis']
-    intensity_cmap = mpl.colormaps['magma']
+    signed = style.continuous_scale('signed_energy', style.DIVERGING)
+    prob_cmap = style.continuous_scale('probability', style.TEAL_SCALE)
+    intensity_cmap = style.continuous_scale('optical_weight', style.WARM_SCALE)
     potential_norm = SymLogNorm(linthresh=3, linscale=.7, vmin=-600, vmax=50)
     # Linear interpolation between the actual parent-grid vertices, within their convex hull.
     from scipy.interpolate import RegularGridInterpolator
@@ -255,8 +257,8 @@ def fig3():
     surface = RegularGridInterpolator((q,q),m['pair_slice_meV'])(xy)
     # Anchor the neutral hue exactly at zero even for an asymmetric energy range.
     potential_cmap = LinearSegmentedColormap.from_list(
-        'pair_potential', [(0,'#23345f'),(.18,'#3c719b'),(.36,'#a8cbd6'),
-                           (float(potential_norm(0)),'#fcfaf1'),(.82,'#e6a360'),(1,'#994a40')])
+        'pair_potential', [(0,style.DIVERGING[0]),(.18,style.DIVERGING[1]),(.36,style.DIVERGING[2]),
+                           (float(potential_norm(0)),style.DIVERGING[3]),(.82,style.DIVERGING[5]),(1,style.DIVERGING[-1])])
     potential = axes[0].pcolormesh(dense,dense,surface.T,shading='auto',rasterized=True,
                                    norm=potential_norm,cmap=potential_cmap)
     axes[0].contour(dense,dense,surface.T,levels=[-200,-50,-10,10,30],
@@ -268,12 +270,12 @@ def fig3():
     for ax,key in zip(axes[1:3],('ground','bright')):
         probability = ax.pcolormesh(grid,grid,m[key].T,shading='auto',cmap=prob_cmap,
                                     norm=prob_norm,rasterized=True)
-        ax.contour(grid,grid,m[key].T,levels=[.02,.05,.08],colors='white',
+        ax.contour(grid,grid,m[key].T,levels=[.02,.05,.08],colors=style.INK,
                    linewidths=.46,linestyles='solid',alpha=.78)
 
     shift = axes[3].pcolormesh(q,q,m['gap_grid'].T,shading='nearest',rasterized=True,
                                cmap=signed,norm=TwoSlopeNorm(vmin=-3.5,vcenter=0,vmax=3.5))
-    for ax,label in zip(axes[3:],(r'Net shift: $-12.01$ cm$^{-1}$',
+    for ax,label in zip(axes[3:],(r'Net shift $-12.01$ cm$^{-1}$',
                                   r'$\Sigma I = 4.79\times10^{-5}$',r'$\Sigma I = 0.07737$')):
         pos = ax.get_position()
         fig.text(pos.x0+.009,pos.y1+.014,label,va='baseline',fontsize=8,color='#405360')
@@ -285,7 +287,7 @@ def fig3():
                                  shading='auto',rasterized=True)
         levels = [v for v in (1e-6,1e-3) if m[key].min()<v<m[key].max()]
         visible = RegularGridInterpolator((grid,grid),m[key])(view_xy)
-        ax.contour(view,view,visible.T,levels=levels,colors='#fff9eb',linewidths=.46,
+        ax.contour(view,view,visible.T,levels=levels,colors=style.INK,linewidths=.46,
                    linestyles='solid',alpha=.66)
 
     def legend_strip(left,y,w,artist,ticks,label,log=False):
