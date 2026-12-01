@@ -11,6 +11,7 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import NullLocator
 
 import redesign_numerical_figures as layout
+import adsorbate_figure_style as theme
 from redesign_numerical_figures import DATA, ROOT, plt, save, src
 
 
@@ -49,7 +50,8 @@ def main():
     shifts = full - freqs[[0,2]]
     np.testing.assert_allclose(shifts,[self_row.shift_cm1,pair_row.shift_cm1])
 
-    ink, ground, bright, grey = '#243548','#397772','#9a442e','#6a7180'
+    theme.apply_style()
+    ink, ground, bright, grey = theme.INK, theme.GROUND, theme.BRIGHT, theme.CONTROL
     fig = plt.figure(figsize=(183/25.4,142/25.4))
     left, right = .099, .575
     upper_left = fig.add_axes([left,.535,.300,.386],zorder=-1)
@@ -58,19 +60,16 @@ def main():
     well = fig.add_axes([left,.535,.300,.204])
     field = fig.add_axes([right,.535,.300,.386])
     levels = fig.add_axes([.124,.105,.752,.238])
-    def heading(x,y,letter,title):
-        fig.text(x-.044,y,letter,weight='bold',fontsize=11,va='baseline',color=ink)
-        fig.text(x,y,title,weight='bold',fontsize=10,va='baseline',color=ink)
-    heading(left,.958,'a','Excitation along the symmetric stretch')
-    heading(right,.958,'b','Coupling between the stretches')
-    heading(left,.386,'c','Matched stretch transition')
+    theme.panel_heading(fig,left,.959,'a','Stretch potential and states')
+    theme.panel_heading(fig,right,.959,'b','Coupling between stretches')
+    theme.panel_heading(fig,.124,.393,'c','Matched stretch transitions')
     for ax in (prob,well,field,levels):
         ax.tick_params(length=2.5,pad=2.3,labelsize=8)
         ax.spines[['left','bottom']].set_color('#829198')
 
     qlabel = r'Symmetric stretch ($Q_{\rm s}/q_{0,\rm s}$)'
     limit = nodes[-1]
-    for p,color,label,style in zip(probabilities,[ground,bright],['Ground','Stretch-bright'],['-','--']):
+    for p,color,label,style in zip(probabilities,[ground,bright],['Ground','Stretch-bright'],['-','-']):
         shown = np.r_[-limit,x[np.abs(x)<limit],limit]
         visible = np.interp(shown,x,p)
         prob.fill_between(shown,0,visible,color=color,alpha=.13,lw=0)
@@ -83,7 +82,7 @@ def main():
     parabola = np.polynomial.Polynomial.fit(nodes,quadratic,2)
     np.testing.assert_allclose(parabola(nodes),quadratic,atol=3e-10)
     harmonic = parabola(fine)
-    well.fill_between(fine,cut,harmonic,color='#dfb99a',alpha=.55,linewidth=0)
+    well.fill_between(fine,cut,harmonic,color='#DDC5AF',alpha=.45,linewidth=0)
     well.plot(fine,harmonic,color=grey,ls=(0,(3,2)),lw=1.1,label='Quadratic')
     well.plot(fine,cut,color=ink,lw=1.35,label='Anharmonic')
     well.scatter(nodes,symmetric,s=10,color=ink,edgecolor='white',linewidth=.32,zorder=4)
@@ -93,8 +92,7 @@ def main():
                 handlelength=1.45,handletextpad=.34,labelspacing=.2,borderpad=.18)
 
     # Colour encodes only the interaction. Equal-height contours compare two total potentials.
-    colours = LinearSegmentedColormap.from_list('pair',
-        ['#233867','#39698e','#9bc2ce','#fcf9ef','#e9b780','#c17050','#8f4140'])
+    colours = theme.continuous_scale('pair', theme.DIVERGING)
     signed = SymLogNorm(linthresh=.040,vmin=-3.4,vmax=3.4)
     def interpolate(field_values):
         # Shape-preserving interpolation is used only to render contours between native nodes.
