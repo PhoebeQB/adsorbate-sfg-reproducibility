@@ -16,7 +16,7 @@ For the fastest route to a result, start with the figure map in the [README](REA
 
 ## Analysis scripts
 
-[check_corrected_convergence.py](analysis/check_corrected_convergence.py) verifies the corrected methyl spectra at each reported basis size and observation window and the corrected CO radial grid and boundary tests.
+[check_corrected_convergence.py](analysis/check_corrected_convergence.py) recalculates the corrected methyl peak positions at the reported propagation basis sizes, observation times and time steps, including the optical readout of Figure 1. It also repeats the corrected CO radial grid and boundary tests.
 
 | File | What it contains and how it is used |
 |---|---|
@@ -82,7 +82,9 @@ For the fastest route to a result, start with the figure map in the [README](REA
 | [data/supplement/corrected-response-history.csv](data/supplement/corrected-response-history.csv) | Signed corrected Gibbs responses versus time in fs. The 159-state record ends at 10 ps and the 191-state record at 10.58 ps. |
 | [data/supplement/corrected-response-profiles.csv](data/supplement/corrected-response-profiles.csv) | Normalized infrared spectra used in Fig. S2c,d. |
 | [data/supplement/corrected-response-convergence.csv](data/supplement/corrected-response-convergence.csv) | Corrected stretch and overtone peaks, spacing and apparent intrinsic SFG width in cm⁻¹. |
-| [data/supplement/corrected-static-convergence.json](data/supplement/corrected-static-convergence.json) | Methyl energy gaps and projected strengths under quadrature refinement, and the CO fixed-atop radial-grid checks. |
+| [data/supplement/corrected-static-convergence.json](data/supplement/corrected-static-convergence.json) | Fixed-geometry methyl transitions under potential-grid, harmonic-oscillator basis and Watson kinetic quadrature refinement, with target-state eigenpair residuals. Includes the corrected CO fixed-atop grid and boundary checks. |
+| [data/supplement/corrected-response-steps-191.csv](data/supplement/corrected-response-steps-191.csv) | Signed methyl responses on each stored environment history for propagation steps of 1, 0.5 and 0.25 fs. The three 191-state calculations start from the same corrected 200 K Gibbs state. Time is in fs. |
+| [data/supplement/corrected-response-steps-8ps.csv](data/supplement/corrected-response-steps-8ps.csv) | Full 8 ps corrected methyl time-step comparison. The 1 fs response is the mean of the original two histories. Average the two 0.5 fs-step responses before Fourier transformation. All traces are sampled at integer times in fs. |
 | [data/supplement/DFT-reference-input.json](data/supplement/DFT-reference-input.json) | Atom identifiers, positions and cell in Å, masses in u, fixed atoms, mode vectors, harmonic frequencies and zero-point scales for Figures S1 and S4. |
 | [data/supplement/anharmonic-controls.csv](data/supplement/anharmonic-controls.csv) | Full and control transition energies in cm⁻¹, signed changes, overlap with the bright state and a physical definition of each control. |
 | [data/supplement/atop-8ps-coordinates.npz](data/supplement/atop-8ps-coordinates.npz) | time_fs and relative_CHHH_A contain two branches of relative C,H,H,H coordinates in Å. Used to map the distribution of positions in Figure S4. |

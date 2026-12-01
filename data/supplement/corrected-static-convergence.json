@@ -17,6 +17,224 @@
       "overtone_projected_strength_sum": 0.10507993470092383
     }
   ],
+  "methyl_watson_quadrature": [
+    {
+      "order": [
+        11,
+        11,
+        11,
+        10,
+        10,
+        10
+      ],
+      "stretch_cm1": 2898.847667568947,
+      "overtone_cm1": 2764.062985010932,
+      "spacing_cm1": 134.784682558015,
+      "target_residual_max_eV": 1.2182822314410114e-06
+    },
+    {
+      "order": [
+        12,
+        12,
+        12,
+        11,
+        11,
+        11
+      ],
+      "stretch_cm1": 2898.8476676489886,
+      "overtone_cm1": 2764.0629852466213,
+      "spacing_cm1": 134.78468240236725,
+      "target_residual_max_eV": 1.2183401405422552e-06
+    }
+  ],
+  "methyl_product_basis": [
+    {
+      "shape": [
+        9,
+        9,
+        9,
+        8,
+        8,
+        8
+      ],
+      "stretch_cm1": 2898.847667568947,
+      "overtone_cm1": 2764.062985010932,
+      "overtone_root": 7,
+      "overtone_strength": 0.06081876178101613,
+      "overtone_triplet": [
+        {
+          "root": 7,
+          "gap_cm1": 2764.062985010932,
+          "A_strength": 0.06081876178101613,
+          "overlap_squared": 0.9256452952897919
+        },
+        {
+          "root": 8,
+          "gap_cm1": 2768.763711866846,
+          "A_strength": 0.04392461872681202,
+          "overlap_squared": 0.9248847274301097
+        },
+        {
+          "root": 9,
+          "gap_cm1": 2794.7509119845345,
+          "A_strength": 0.0007301551754735749,
+          "overlap_squared": 0.986650362326799
+        }
+      ],
+      "spacing_cm1": 134.784682558015,
+      "strength_sum": 0.10547353568330173,
+      "target_residual_max_eV": 1.2182822314410114e-06
+    },
+    {
+      "shape": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "stretch_cm1": 2899.376949007736,
+      "overtone_cm1": 2764.0926052586633,
+      "overtone_root": 7,
+      "overtone_strength": 0.06015619677369021,
+      "overtone_triplet": [
+        {
+          "root": 7,
+          "gap_cm1": 2764.0926052586633,
+          "A_strength": 0.06015619677369021,
+          "overlap_squared": 0.9270985115188419
+        },
+        {
+          "root": 8,
+          "gap_cm1": 2768.7890090078827,
+          "A_strength": 0.04400225703794201,
+          "overlap_squared": 0.9263425774134147
+        },
+        {
+          "root": 9,
+          "gap_cm1": 2794.7668110098843,
+          "A_strength": 0.0007261702028250775,
+          "overlap_squared": 0.9866472935618635
+        }
+      ],
+      "spacing_cm1": 135.28434374907283,
+      "strength_sum": 0.10488462401445729,
+      "target_residual_max_eV": 7.616119096911391e-06
+    },
+    {
+      "shape": [
+        9,
+        9,
+        9,
+        9,
+        8,
+        8
+      ],
+      "stretch_cm1": 2898.820652572269,
+      "overtone_cm1": 2764.049120934443,
+      "overtone_root": 7,
+      "overtone_strength": 0.06114323913604075,
+      "overtone_triplet": [
+        {
+          "root": 7,
+          "gap_cm1": 2764.049120934443,
+          "A_strength": 0.06114323913604075,
+          "overlap_squared": 0.9246153463672622
+        },
+        {
+          "root": 8,
+          "gap_cm1": 2768.7542033468526,
+          "A_strength": 0.043760423384336174,
+          "overlap_squared": 0.923859071390765
+        },
+        {
+          "root": 9,
+          "gap_cm1": 2794.7497667253897,
+          "A_strength": 0.0007303600068144713,
+          "overlap_squared": 0.9866485237111682
+        }
+      ],
+      "spacing_cm1": 134.77153163782577,
+      "strength_sum": 0.10563402252719138,
+      "target_residual_max_eV": 2.887438831705024e-06
+    },
+    {
+      "shape": [
+        9,
+        9,
+        9,
+        8,
+        9,
+        9
+      ],
+      "stretch_cm1": 2898.625090924391,
+      "overtone_cm1": 2762.465628793368,
+      "overtone_root": 7,
+      "overtone_strength": 0.06740858623132577,
+      "overtone_triplet": [
+        {
+          "root": 7,
+          "gap_cm1": 2762.465628793368,
+          "A_strength": 0.06740858623132577,
+          "overlap_squared": 0.882334789980671
+        },
+        {
+          "root": 8,
+          "gap_cm1": 2767.5499531063338,
+          "A_strength": 0.03450932688248811,
+          "overlap_squared": 0.8806975705383663
+        },
+        {
+          "root": 9,
+          "gap_cm1": 2793.7132409560536,
+          "A_strength": 0.0006371696823346902,
+          "overlap_squared": 0.9840776396210338
+        }
+      ],
+      "spacing_cm1": 136.1594621310228,
+      "strength_sum": 0.10255508279614857,
+      "target_residual_max_eV": 2.6956511022667605e-06
+    }
+  ],
+  "methyl_6ps_environment_nodes": [
+    {
+      "time_ps": 6,
+      "branch": "plus",
+      "nodes": 511,
+      "J_eV_fs": [
+        1.7956017239741275,
+        2.3449820886301556,
+        1.3603133577052353
+      ],
+      "stretch_cm1": 2903.4938444774725,
+      "overtone_cm1": 2793.1198904399403,
+      "spacing_cm1": 110.37395403753226,
+      "ground_stretch_overtone_residuals_eV": [
+        2.477287755740789e-06,
+        1.6061500369565444e-05,
+        2.053419909951267e-05
+      ]
+    },
+    {
+      "time_ps": 6,
+      "branch": "plus",
+      "nodes": 639,
+      "J_eV_fs": [
+        1.7956017239741275,
+        2.3449820886301556,
+        1.3603133577052353
+      ],
+      "stretch_cm1": 2903.441241486267,
+      "overtone_cm1": 2792.906823617645,
+      "spacing_cm1": 110.53441786862186,
+      "ground_stretch_overtone_residuals_eV": [
+        3.6395207411096114e-06,
+        4.459303151144307e-05,
+        3.398541428324374e-05
+      ]
+    }
+  ],
   "co_fixed_atop": {
     "dvr_cm1": 2082.6465710278458,
     "finite_difference": [
