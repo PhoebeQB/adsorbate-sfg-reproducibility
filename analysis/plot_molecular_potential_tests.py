@@ -140,10 +140,12 @@ def bend_mixing():
 
 
 def snapshots():
+    import adsorbate_figure_style as theme
+    theme.apply_style()
     frames = json.loads((METHYL / "snapshots.json").read_text(encoding="utf-8"))["frames"]
-    fig, axes = plt.subplots(len(frames), 2, figsize=(6.42, 4.65), sharex="col", sharey="col",
+    fig, axes = plt.subplots(len(frames), 2, figsize=(7.05, 4.6), sharex="col", sharey="col",
                              gridspec_kw={"width_ratios": [1.45, 1]})
-    fig.subplots_adjust(left=.13, right=.976, top=.84, bottom=.135, hspace=.14, wspace=.16)
+    fig.subplots_adjust(left=.135, right=.971, top=.818, bottom=.115, hspace=.13, wspace=.23)
     x = np.linspace(2630, 2930, 7501)
     for (bend, stretch), frame in zip(axes, frames):
         for key, color, style in (("before", ORIGINAL, "--"), ("after", CORRECTED, "-")):
@@ -153,27 +155,27 @@ def snapshots():
             divisor = (bend_band + stretch_band).max()
             for ax, lo, hi, y in ((bend, 2645, 2832, bend_band), (stretch, 2810, 2920, stretch_band)):
                 sel = (x >= lo) & (x <= hi)
-                ax.plot(x[sel], y[sel] / divisor, c=color, ls=style, lw=1)
+                ax.plot(x[sel], y[sel] / divisor, c=color, ls=style, lw=1.25)
                 ax.set_xlim(lo, hi)
         for ax, position in ((bend, 2755), (stretch, 2883)):
-            ax.axvline(position, c=EXP, lw=.9, ls=":", zorder=0)
+            ax.axvline(position, c=EXP, lw=.85, ls=(0,(4,2)), zorder=0)
             ax.spines["left"].set_visible(False)
             ax.set_yticks([])
         bend.set_ylim(-.008, .19)
         stretch.set_ylim(-.035, 1.07)
-        bend.set_ylabel(f"{frame['time_fs']/1000:g} ps", rotation=0, labelpad=20, va="center")
+        bend.text(-.235, .5, f"{frame['time_fs']/1000:g} ps", transform=bend.transAxes, va="center", ha="left", fontsize=8.5)
     for axis, ticks in ((axes[0, 0], [0, .15]), (axes[0, 1], [0, 1])):
         axis.set_yticks(ticks)
         axis.tick_params(axis="y", length=2, labelsize=7, pad=2)
     for row in axes[1:]:
         for axis in row:
             axis.tick_params(axis="y", left=False, labelleft=False)
-    axes[0, 0].set_title("(a)  Bending overtones", loc="left")
-    axes[0, 1].set_title("(b)  Symmetric stretch", loc="left")
+    theme.panel_heading(fig, axes[0,0].get_position().x0,.857,"a","Bending overtones")
+    theme.panel_heading(fig, axes[0,1].get_position().x0,.857,"b","Symmetric stretch")
     fig.supxlabel(r"Wavenumber (cm$^{-1}$)", fontsize=9, y=.025)
     handles = [Line2D([], [], ls=s, color=c, label=l) for s, c, l in
                (("--", ORIGINAL, "Original potential"), ("-", CORRECTED, "Corrected potential"),
-                (":", EXP, "Measured positions"))]
+                ((0,(4,2)), EXP, "Measured positions"))]
     fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False, fontsize=7.8)
     save(fig, "si-methyl-snapshots")
 
