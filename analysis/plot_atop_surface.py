@@ -10,6 +10,7 @@ from matplotlib.patches import Rectangle
 from matplotlib.lines import Line2D
 
 import redesign_numerical_figures as layout
+import adsorbate_figure_style as style
 from redesign_numerical_figures import DATA, ROOT, plt, save, src
 from plot_dft_reference import QA, parse_cp2k_molden_vib
 
@@ -82,13 +83,11 @@ def main():
         density_per_A2=p,mean_C_height_A=np.where(valid,z,np.nan),height_mask=valid,
         display_x_A=xf,display_y_A=yf,display_density_per_A2=np.where((local_n>=.65)&near,local_p,np.nan),
         display_mean_height_A=np.where(dense,local_z,np.nan),harmonic_energy_meV=E,K_eV_per_A2=K)
-    ink='#263746'; rust='#ab582e'; teal='#126c67'
+    style.apply_style()
+    ink, rust, teal = style.INK, style.BRIGHT, style.GROUND
     fig=plt.figure(figsize=(183/25.4,140/25.4))
-    def title(xpos,ypos,tag,txt):
-        fig.text(xpos,ypos,tag,color=ink,weight='bold',fontsize=11)
-        fig.text(xpos+.030,ypos,txt,color=ink,weight='bold',fontsize=9.4)
-    title(.050,.949,'a','Methyl on Pt(111)')
-    title(.518,.949,'b','Motion about the atop site')
+    style.panel_heading(fig,.076,.949,'a','Methyl on Pt(111)')
+    style.panel_heading(fig,.543,.949,'b','Motion about the atop site')
     at=fig.add_axes([.051,.568,.408,.345])
     im=Image.open(src(DATA/'atop-space-filling.tif'))
     panel_ratio=(.408*183)/(.345*140)
@@ -112,13 +111,12 @@ def main():
     cloud.legend(handles=[Line2D([],[],marker='o',ls='none',color=c,ms=4,label=t)
                          for c,t in [(teal,'C'),(rust,'H')]],loc='upper right',fontsize=7.6,ncol=2,
                          borderpad=.2,handlelength=.6,columnspacing=.65,handletextpad=.4)
-    title(.050,.459,'c','Lateral probability density')
-    title(.369,.459,'d','Harmonic adsorption well')
-    title(.688,.459,'e','Mean carbon height')
     locs=[.076,.390,.705]; axs=[]; cbars=[]
-    density_colors=['#f3f3ed','#dbe7e2','#a8d1c2','#65aca3','#287d83','#1e4f69','#182f4b']
-    energy_colors=['#fbf5dd','#f2d598','#dc9c66','#b86455','#85405d','#523a64','#342c51']
-    height_colors=['#385e82','#6897a9','#b8d3cf','#f0efde','#f0cb97','#d59463','#a75840']
+    for xpos,letter,title in zip(locs,'cde',('Lateral density','Adsorption well','Carbon height')):
+        style.panel_heading(fig,xpos,.459,letter,title)
+    density_colors=style.TEAL_SCALE
+    energy_colors=['#FCF8EC','#C5DFD8','#69AAA9','#397480']
+    height_colors=style.WARM_SCALE
     for left in locs:
         axis=fig.add_axes([left,.193,.244,.214])
         axis.set(xlim=(x[0],x[-1]),ylim=(y[0],y[-1]),xticks=[-.4,0,.4],yticks=[-.4,0,.4],
@@ -141,7 +139,7 @@ def main():
         cmap=colors.LinearSegmentedColormap.from_list('map'+str(i),palette)
         field=ax.contourf(xx,yy,zz,levels=levels,cmap=cmap,corner_mask=False)
         iso=levels[3:-1:4]
-        ax.contour(xx,yy,zz,levels=iso,colors='white',alpha=.65,linewidths=.45,corner_mask=False)
+        ax.contour(xx,yy,zz,levels=iso,colors=style.INK,alpha=.55,linewidths=.45,corner_mask=False)
         ax.plot(0,0,marker='+',ms=7,mew=1.7,c=ink,zorder=9)
         ax.plot(0,0,marker='+',ms=6,mew=.8,c='white',zorder=10)
         cbax=fig.add_axes([locs[i]+.024,.088,.196,.012])
