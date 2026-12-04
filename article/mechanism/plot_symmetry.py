@@ -38,17 +38,18 @@ def alignment(fig, axes, ids, rows, cols, stem, audit):
 
 def maps(audit=False):
     sty.apply_style()
-    with np.load(HERE/'shape-maps.npz') as f: p=dict(f)
+    from matplotlib.colors import AsinhNorm
+    with np.load(HERE/'bend-interaction-display.npz') as f: p=dict(f)
     with np.load(HERE/'symmetry-densities.npz') as f: d=dict(f)
     fig=plt.figure(figsize=(7.08,4.65))
     xs=(.092,.420,.748); ys=(.65,.211); width=.225;height=.249
     axes=[fig.add_axes([x,y,width,height]) for y in ys for x in xs]
     titles=['Interaction energy','Ground state','Stretch fundamental','Partner bend','Overtones, cubic off','Overtones, cubic on']
-    xlim=(-.18,.18);ylim=(-24,24)
+    xlim=(p['x'][0],p['x'][-1]);ylim=(p['y_deg'][0],p['y_deg'][-1])
     for i,(ax,title) in enumerate(zip(axes,titles)):
         axes_style(ax)
         sty.panel_heading(fig,xs[i%3]+.006,ys[i//3]+height+.044,chr(97+i),title)
-        ax.set(xlim=xlim,ylim=ylim,xticks=[-.15,0,.15],yticks=[-20,0,20],
+        ax.set(xlim=xlim,ylim=ylim,xticks=[-.2,0,.2],yticks=[-30,0,30],
                xlabel=r'Symmetric stretch $S_1$ (Å)',
                ylabel=(r'Bend $S_6$ (deg)' if i==3 else r'Bend $S_5$ (deg)'))
         ax.xaxis.labelpad=1.2;ax.yaxis.labelpad=1.0
@@ -59,12 +60,13 @@ def maps(audit=False):
     warm=sty.continuous_scale('weight',sty.WARM_SCALE)
     energy_max=max(np.max(np.abs(p[k])) for k in ('bend_cross_meV','bend_partner_meV'))
     emax=np.ceil(energy_max/5)*5
+    energy_norm=AsinhNorm(linear_width=5,vmin=-emax,vmax=emax)
     handles=[]
     for ax,k in [(axes[0],'bend_cross_meV'),(axes[3],'bend_partner_meV')]:
-        im=ax.pcolormesh(p['x'],p['y_deg'],p[k].T,shading='auto',rasterized=True,cmap=signed,norm=TwoSlopeNorm(0,-emax,emax))
-        ax.contour(p['x'],p['y_deg'],p[k].T,levels=[-10,-3,3,10],colors='#3e5362',linewidths=.45)
+        im=ax.pcolormesh(p['x'],p['y_deg'],p[k].T,shading='gouraud',rasterized=True,cmap=signed,norm=energy_norm)
+        ax.contour(p['x'],p['y_deg'],p[k].T,levels=[-30,-10,-3,3,10,30],colors='#3e5362',linewidths=.42)
         ax.axvline(0,color='#6d7e84',ls=':',lw=.55);ax.axhline(0,color='#6d7e84',ls=':',lw=.55)
-    handles.append((im,[-emax,0,emax],'Interaction (meV)'))
+    handles.append((im,[-emax,-10,0,10,emax],'Interaction (meV)'))
     x,y=d['x'],d['y_deg']
     for keys,sel,cmap,label in [(('ground','bright'),axes[1:3],teal,r'Probability (Å$^{-1}$ deg$^{-1}$)'),
                                 (('weighted_off','weighted_on'),axes[4:],warm,r'Stretch weight (10$^{-6}$ Å deg$^{-1}$)')]:
@@ -82,6 +84,9 @@ def maps(audit=False):
     for left,(im,ticks,label) in zip(xs,handles):
         bar=fig.colorbar(im,cax=fig.add_axes([left,.072,width,.015]),orientation='horizontal',
                          ticks=[v for v in ticks if im.norm.vmin<=v<=im.norm.vmax])
+        if im.norm is energy_norm:
+            bar.set_ticks(ticks, labels=[f'{v:g}'.replace('-', '−') for v in ticks])
+            bar.minorticks_off()
         bar.ax.tick_params(labelsize=7.2,length=2,pad=1.1);bar.outline.set_linewidth(.35)
         bar.set_label(label,fontsize=7.4,labelpad=.6)
     alignment(fig,axes,list('abcdef'),[list('abc'),list('def')],[list('ad'),list('be'),list('cf')],'stretch-bend',audit)
